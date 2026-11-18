@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Instagram Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== 1. PROFILE PAGE SECTION ===== -->
+    <div class="profile-container">
+        
+        <!-- टॉप बार: बाईं तरफ Username और दाईं तरफ 3 लाइन्स (Settings) -->
+        <div class="profile-top-bar">
+            <span class="profile-username" id="display-username">aniket_lodhi</span>
+            <button class="settings-btn" id="open-settings" title="Settings">☰</button>
+        </div>
+
+        <!-- एक ही लाइन में DP और Post, Followers, Following Count -->
+        <div class="profile-info-row">
+            <img src="https://picsum.photos" alt="Profile DP" class="profile-dp" id="main-profile-dp">
+            
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <span class="stat-num" id="post-count">1</span>
+                    <span class="stat-label">Posts</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">450</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-num">180</span>
+                    <span class="stat-label">Following</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DP के नीचे Nickname और Bio -->
+        <div class="profile-bio-box">
+            <p class="profile-nickname" id="display-nickname">Aniket Lodhi</p>
+            <p class="profile-bio" id="display-bio">Web Developer 💻 | Learning HTML, CSS & JS 🚀</p>
+        </div>
+
+        <!-- Edit Profile बटन -->
+        <button class="edit-profile-btn" id="open-edit-modal">Edit profile</button>
+
+        <!-- ===== 2. STORY HIGHLIGHTS SECTION (Step 3) ===== -->
+        <div class="highlights-container" id="highlights-container">
+            <!-- नया हाइलाइट जोड़ने का बटन -->
+            <div class="highlight-item" onclick="addNewHighlight()">
+                <div class="highlight-circle new-highlight-btn">
+                    <span>+</span>
+                </div>
+                <p class="highlight-title">New</p>
+            </div>
+            <!-- JavaScript से बाकी हाइलाइट्स यहाँ जुड़ेंगे -->
+        </div>
+        <input type="file" id="highlight-image-input" accept="image/*" onchange="saveNewHighlight(event)" hidden>
+
+        <!-- ===== 3. PROFILE TABS & GRIDS (Step 1) ===== -->
+        <div class="profile-tabs">
+            <button class="tab-btn active" onclick="switchTab('posts')" id="tab-posts">
+                <span>▦ POSTS</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('saved')" id="tab-saved">
+                <span>🔖 SAVED</span>
+            </button>
+        </div>
+
+        <!-- Posts Grid Container -->
+        <div class="posts-grid" id="posts-grid-container">
+            <!-- JavaScript से यहाँ पोस्ट की फोटो आएंगी -->
+        </div>
+
+        <!-- Saved Posts Grid Container -->
+        <div class="posts-grid" id="saved-grid-container" style="display: none;">
+            <!-- बुकमार्क की गई पोस्ट यहाँ दिखेंगी -->
+        </div>
+
+    </div>
+
+    <!-- ===== 4. INSTAGRAM POST FEED / CARD ===== -->
+    <div id="feed-container">
+        <div class="post-card" data-post-id="post-1">
+            
+            <!-- ऊपर का हिस्सा: प्रोफाइल फोटो और नाम -->
+            <div class="post-header">
+                <img src="https://picsum.photos" alt="Profile" class="profile-pic">
+                <span class="username">aniket_lodhi</span>
+            </div>
+
+            <!-- बीच का हिस्सा: मेन पोस्ट फोटो -->
+            <div class="image-container">
+                <img src="https://picsum.photos" alt="Post Image" class="post-image">
+                <span class="big-heart">❤️</span>
+            </div>
+
+            <!-- नीचे का हिस्सा: लाइक बटन, बुकमार्क और कैप्शन -->
+            <div class="post-footer">
+                <div class="post-actions">
+                    <button class="like-btn">🤍 Like</button>
+                    <button class="save-btn" onclick="toggleSavePost(1)">🔖 Save</button>
+                </div>
+                <p class="likes-count">120 likes</p>
+                <p class="caption"><strong>aniket_lodhi</strong> खूबसूरत नज़ारा! मेरी पहली वेबसाइट का</p>
+            </div>
+
+            <!-- कमेंट सेक्शन -->
+            <div class="comments-section">
+                <div id="comments-list" class="comments-list"></div>
+                <div class="comment-input-container">
+                    <input type="text" id="comment-input" placeholder="Add a comment..." />
+                    <button id="comment-btn">Post</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 5. CREATE NEW POST BUTTON & MODAL (Step 2) ===== -->
+    <button class="create-post-fab" onclick="openCreateModal()">+ New Post</button>
+
+    <div class="modal-overlay" id="create-post-modal" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeCreateModal()">✕</button>
+                <h3>Create new post</h3>
+                <button class="share-btn" onclick="publishPost()">Share</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="image-upload-area" id="upload-area">
+                    <input type="file" id="post-image-input" accept="image/*" onchange="previewNewPostImage(event)" hidden>
+                    <label for="post-image-input" class="upload-label" id="upload-placeholder">
+                        <span>📷 Select photo from device</span>
+                    </label>
+                    <img id="new-post-preview" src="" alt="Preview" style="display: none;">
+                </div>
+
+                <textarea id="post-caption-input" placeholder="Write a caption..." rows="3"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 6. EDIT PROFILE MODAL ===== -->
+    <div class="modal-overlay" id="edit-profile-modal" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <button id="close-edit-modal" class="close-btn">✖</button>
+                <span>Edit Profile</span>
+                <button id="save-profile-btn" class="save-btn">Done</button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-dp-section">
+                    <img src="https://picsum.photos" alt="DP Preview" id="edit-dp-preview" class="edit-dp-preview">
+                    <label for="input-dp-file" class="change-dp-btn">Change profile photo</label>
+                    <input type="file" id="input-dp-file" accept="image/*" style="display: none;">
+                </div>
+
+                <label>Username</label>
+                <input type="text" id="input-username" value="aniket_lodhi">
+                
+                <label>Nickname</label>
+                <input type="text" id="input-nickname" value="Aniket Lodhi">
+                
+                <label>Bio</label>
+                <textarea id="input-bio" rows="2">Web Developer 💻 | Learning HTML, CSS & JS 🚀</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 7. FULL-SCREEN STORY VIEWER MODAL (Step 3) ===== -->
+    <div class="story-viewer-overlay" id="story-viewer" style="display: none;" onclick="closeStoryViewer()">
+        <div class="story-viewer-box" onclick="event.stopPropagation()">
+            <div class="story-progress-bar">
+                <div class="story-progress-fill" id="story-progress"></div>
+            </div>
+            <div class="story-header">
+                <span id="story-viewer-title">Highlight</span>
+                <button class="story-close-btn" onclick="closeStoryViewer()">✕</button>
+            </div>
+            <img id="story-viewer-img" src="" alt="Story">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
