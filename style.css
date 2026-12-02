@@ -1025,3 +1025,930 @@ body.dark-mode .nav-item-btn {
 body.dark-mode .nav-item-btn.active {
     color: #ffffff;
 }
+/* ===== SEARCH & EXPLORE PAGE (APPEND AT BOTTOM) ===== */
+.explore-container {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    width: 350px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    display: none; /* डिफ़ॉल्ट रूप से छुपा रहेगा */
+}
+
+.explore-search-box {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    background-color: #efefef;
+    outline: none;
+}
+
+.explore-search-box:focus {
+    background-color: #ffffff;
+    border-color: #0095f6;
+}
+
+/* Dark Mode Support for Explore Page */
+body.dark-mode .explore-container {
+    background-color: #121212;
+    border-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .explore-search-box {
+    background-color: #262626;
+    border-color: #363636;
+    color: #f5f5f5;
+}
+/* ===== ACTIVITY / NOTIFICATIONS PAGE (APPEND AT BOTTOM) ===== */
+.activity-container {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    width: 350px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    display: none;
+}
+
+.activity-header-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #efefef;
+    color: #262626;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+    gap: 10px;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-text {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.activity-thumb {
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Dark Mode Support for Activity Page */
+body.dark-mode .activity-container {
+    background-color: #121212;
+    border-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .activity-header-title,
+body.dark-mode .activity-item {
+    border-color: #262626;
+    color: #f5f5f5;
+}
+/* ===== SHARE PROFILE BUTTON & HOME STORIES BAR (APPEND AT BOTTOM) ===== */
+.profile-action-buttons {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+.profile-action-buttons .edit-profile-btn {
+    flex: 1;
+}
+
+.share-profile-btn {
+    flex: 1;
+    background-color: #efefef;
+    color: #262626;
+    border: none;
+    padding: 8px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.share-profile-btn:hover {
+    background-color: #e2e2e2;
+}
+
+/* Home Feed के ऊपर Stories Tray */
+.home-stories-bar {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    width: 350px;
+    padding: 12px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.home-stories-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.story-ring-gradient {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.story-ring-gradient img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+/* Dark Mode Support */
+body.dark-mode .share-profile-btn {
+    background-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .share-profile-btn:hover {
+    background-color: #363636;
+}
+
+body.dark-mode .home-stories-bar {
+    background-color: #121212;
+    border-color: #262626;
+}
+
+body.dark-mode .story-ring-gradient img {
+    border-color: #121212;
+}
+/* ===== STORY TEXT OVERLAY & COMMENT EDIT BUTTON (APPEND AT BOTTOM) ===== */
+.story-text-overlay {
+    position: absolute;
+    bottom: 45px;
+    left: 15px;
+    right: 15px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    text-align: center;
+    font-weight: 500;
+    z-index: 15;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+}
+
+.comment-actions-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.edit-comment-btn {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+}
+
+.edit-comment-btn:hover {
+    text-decoration: underline;
+}
+/* ===== REELS SECTION (APPEND AT BOTTOM) ===== */
+.reels-container {
+    width: 350px;
+    height: 560px;
+    background-color: #000000;
+    border-radius: 12px;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    display: none;
+    margin-bottom: 20px;
+    position: relative;
+    scrollbar-width: none;
+}
+
+.reels-container::-webkit-scrollbar {
+    display: none;
+}
+
+.reel-card {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    scroll-snap-align: start;
+    background-color: #000000;
+    overflow: hidden;
+}
+
+.reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.reel-overlay-info {
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 65px;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    z-index: 10;
+}
+
+.reel-user {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reel-user img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+}
+
+.reel-caption {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.reel-side-actions {
+    position: absolute;
+    bottom: 25px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    z-index: 10;
+}
+
+.reel-action-btn {
+    background: rgba(0, 0, 0, 0.45);
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.reel-like-count {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 3px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+/* ===== UNIFIED CREATE MENU & POST STORY (APPEND AT BOTTOM) ===== */
+.create-choice-btn {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: #efefef;
+    color: #262626;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.create-choice-btn:hover {
+    background-color: #e2e2e2;
+}
+
+.create-choice-btn:last-child {
+    margin-bottom: 0;
+}
+
+#new-story-preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+body.dark-mode .create-choice-btn {
+    background-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .create-choice-btn:hover {
+    background-color: #363636;
+}
+/* ===== DIRECT MESSAGES / CHAT SYSTEM (APPEND AT BOTTOM) ===== */
+.top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dm-open-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+}
+
+.dm-container {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    width: 350px;
+    height: 520px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid #efefef;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.dm-back-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #262626;
+    padding: 0;
+}
+
+.dm-users-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.dm-user-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.dm-user-row:hover {
+    background-color: #fafafa;
+}
+
+.dm-user-row img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dm-user-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.dm-user-name {
+    font-weight: bold;
+    font-size: 14px;
+    margin: 0 0 3px 0;
+}
+
+.dm-last-msg {
+    font-size: 12px;
+    color: #8e8e8e;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Active Chat Screen */
+.dm-chat-screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.dm-messages-area {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.msg-bubble {
+    max-width: 75%;
+    padding: 9px 13px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.msg-sent {
+    align-self: flex-end;
+    background-color: #0095f6;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.msg-received {
+    align-self: flex-start;
+    background-color: #efefef;
+    color: #262626;
+    border-bottom-left-radius: 4px;
+}
+
+.dm-input-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-top: 1px solid #efefef;
+    gap: 8px;
+}
+
+.dm-input-bar input {
+    flex: 1;
+    padding: 9px 14px;
+    border: 1px solid #dbdbdb;
+    border-radius: 20px;
+    font-size: 13px;
+    outline: none;
+}
+
+.dm-input-bar button {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Dark Mode Support for DM */
+body.dark-mode .dm-container {
+    background-color: #121212;
+    border-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .dm-header,
+body.dark-mode .dm-input-bar {
+    border-color: #262626;
+}
+
+body.dark-mode .dm-back-btn {
+    color: #f5f5f5;
+}
+
+body.dark-mode .dm-user-row:hover {
+    background-color: #1e1e1e;
+}
+
+body.dark-mode .msg-received {
+    background-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .dm-input-bar input {
+    background-color: #262626;
+    border-color: #363636;
+    color: #f5f5f5;
+}
+/* ===== CHAT PHOTO, EMOJI & STICKERS (APPEND AT BOTTOM) ===== */
+.dm-media-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    border-top: 1px solid #efefef;
+    background-color: #fafafa;
+}
+
+.dm-tool-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.dm-tool-btn:hover {
+    background-color: #e2e2e2;
+}
+
+.dm-picker-drawer {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid #efefef;
+    background-color: #ffffff;
+    max-height: 110px;
+    overflow-y: auto;
+}
+
+.dm-emoji-item {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    user-select: none;
+}
+
+.dm-emoji-item:hover {
+    background-color: #efefef;
+}
+
+.dm-sticker-item {
+    font-size: 36px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    user-select: none;
+    transition: transform 0.15s ease;
+}
+
+.dm-sticker-item:hover {
+    transform: scale(1.15);
+    background-color: #efefef;
+}
+
+/* चैट में भेजी गई फोटो और स्टिकर की स्टाइल */
+.msg-photo-bubble {
+    padding: 4px;
+    background: transparent !important;
+}
+
+.msg-photo-bubble img {
+    max-width: 180px;
+    max-height: 200px;
+    border-radius: 12px;
+    display: block;
+    object-fit: cover;
+}
+
+.msg-sticker-bubble {
+    font-size: 46px;
+    background: transparent !important;
+    padding: 2px 6px;
+    line-height: 1.1;
+}
+
+/* Dark Mode Support */
+body.dark-mode .dm-media-toolbar {
+    background-color: #181818;
+    border-color: #262626;
+}
+
+body.dark-mode .dm-picker-drawer {
+    background-color: #121212;
+    border-color: #262626;
+}
+
+body.dark-mode .dm-tool-btn:hover,
+body.dark-mode .dm-emoji-item:hover,
+body.dark-mode .dm-sticker-item:hover {
+    background-color: #262626;
+}
+/* ===== INLINE CHAT MEDIA ICONS NEXT TO SEND (APPEND AT BOTTOM) ===== */
+.dm-media-toolbar {
+    display: none !important; /* ऊपर वाली अलग पट्टी को छुपाएं */
+}
+
+.dm-input-bar {
+    gap: 5px !important;
+    padding: 8px 10px !important;
+}
+
+.dm-input-bar input {
+    min-width: 0; /* ताकि आइकन्स के लिए पर्याप्त जगह रहे */
+    padding: 8px 10px !important;
+}
+
+.dm-inline-icons {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.dm-inline-icons .dm-tool-btn {
+    font-size: 16px;
+    padding: 4px;
+}
+/* ===== CHAT HEADER THREE-LINES MENU & OPTIONS (APPEND AT BOTTOM) ===== */
+.dm-chat-menu-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #262626;
+    padding: 0 4px;
+}
+
+body.dark-mode .dm-chat-menu-btn {
+    color: #f5f5f5;
+}
+
+.chat-menu-option {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #efefef;
+    color: #262626;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.chat-menu-option:hover {
+    background-color: #e2e2e2;
+}
+
+.chat-menu-option:last-child {
+    margin-bottom: 0;
+}
+
+body.dark-mode .chat-menu-option {
+    background-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .chat-menu-option:hover {
+    background-color: #363636;
+}
+/* ===== TOP POP-UP NOTIFICATION BANNER (APPEND AT BOTTOM) ===== */
+.top-toast-banner {
+    position: fixed;
+    top: -80px; /* शुरुआत में स्क्रीन के ऊपर छुपा रहेगा */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 330px;
+    background-color: #ffffff;
+    color: #262626;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    padding: 12px 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 5000;
+    transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+
+.top-toast-banner.show {
+    top: 15px; /* नोटिफिकेशन आने पर ऊपर से नीचे स्लाइड होगा */
+}
+
+.toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.toast-content {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow: hidden;
+}
+
+.toast-title {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+}
+
+body.dark-mode .top-toast-banner {
+    background-color: #1c1c1c;
+    border-color: #333333;
+    color: #f5f5f5;
+}
+/* ===== INSTAGRAM LOGIN / WELCOME SCREEN (APPEND AT BOTTOM) ===== */
+.auth-screen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fafafa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.auth-card-box {
+    background-color: #ffffff;
+    border: 1px solid #dbdbdb;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 340px;
+    padding: 30px 25px;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.auth-logo-title {
+    font-family: 'Brush Script MT', cursive, sans-serif;
+    font-size: 38px;
+    margin: 0 0 8px 0;
+    color: #262626;
+}
+
+.auth-subtitle {
+    font-size: 13px;
+    color: #8e8e8e;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+}
+
+.auth-input-field {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #dbdbdb;
+    border-radius: 6px;
+    background-color: #fafafa;
+    font-size: 13px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.auth-input-field:focus {
+    border-color: #0095f6;
+    background-color: #ffffff;
+}
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #0095f6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.auth-submit-btn:hover {
+    background-color: #1877f2;
+}
+
+/* Dark Mode Support for Auth Screen */
+body.dark-mode .auth-screen-overlay {
+    background-color: #000000;
+}
+
+body.dark-mode .auth-card-box {
+    background-color: #121212;
+    border-color: #262626;
+}
+
+body.dark-mode .auth-logo-title {
+    color: #f5f5f5;
+}
+
+body.dark-mode .auth-input-field {
+    background-color: #262626;
+    border-color: #363636;
+    color: #f5f5f5;
+}
+/* ===== FOLLOWERS & FOLLOWING MODAL SYSTEM (APPEND AT BOTTOM) ===== */
+.stat-box {
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+
+.stat-box:hover {
+    background-color: #f2f2f2;
+}
+
+body.dark-mode .stat-box:hover {
+    background-color: #262626;
+}
+
+.follow-user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #efefef;
+}
+
+.follow-user-row:last-child {
+    border-bottom: none;
+}
+
+body.dark-mode .follow-user-row {
+    border-color: #262626;
+}
+
+.follow-user-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.follow-user-left img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.follow-toggle-btn {
+    background-color: #0095f6;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.follow-toggle-btn.following {
+    background-color: #efefef;
+    color: #262626;
+}
+
+body.dark-mode .follow-toggle-btn.following {
+    background-color: #262626;
+    color: #f5f5f5;
+}

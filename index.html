@@ -149,3 +149,30 @@
     <script src="script.js"></script>
 </body>
 </html>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCOEiV96CmvhfHMxdqgr1UpirZCpiCSKqI",
+    authDomain: "my-instagram-clone-eec08.firebaseapp.com",
+    projectId: "my-instagram-clone-eec08",
+    storageBucket: "my-instagram-clone-eec08.firebasestorage.app",
+    messagingSenderId: "1089478971312",
+    appId: "1:1089478971312:web:70da4e5fd81915b4901075",
+    measurementId: "G-E2VRZDJRXE"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+    <!-- Firebase App & Firestore SDK -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="script.js"></script>
