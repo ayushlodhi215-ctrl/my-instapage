@@ -649,3 +649,379 @@ body {
     height: 100%;
     object-fit: cover;
 }
+/* ===== 4. CREATE POST MODAL BODY ===== */
+.share-btn {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.modal-done-btn {
+    background: none;
+    border: none;
+    color: #0095f6;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.image-upload-area {
+    width: 100%;
+    min-height: 180px;
+    border: 2px dashed #dbdbdb;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #fafafa;
+}
+
+.upload-label {
+    color: #0095f6;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 20px;
+    text-align: center;
+}
+
+#new-post-preview {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+}
+
+/* ===== 5. STORY HIGHLIGHTS SECTION ===== */
+.highlights-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 15px 0 5px 0;
+    scrollbar-width: none; /* Firefox */
+}
+
+.highlights-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.highlight-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.highlight-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #dbdbdb;
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.highlight-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.new-highlight-btn span {
+    font-size: 26px;
+    color: #262626;
+    font-weight: 300;
+}
+
+.highlight-title {
+    font-size: 12px;
+    color: #262626;
+    margin: 5px 0 0 0;
+    max-width: 65px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== 6. FULL-SCREEN STORY VIEWER ===== */
+.story-viewer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.story-viewer-box {
+    position: relative;
+    width: 340px;
+    height: 560px;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.story-progress-bar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    z-index: 10;
+}
+
+.story-progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #ffffff;
+    transition: width 3s linear;
+}
+
+.story-header {
+    position: absolute;
+    top: 20px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 10;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.story-close-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#story-viewer-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#feed-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+/* पोस्ट हेडर में Delete बटन की सेटिंग */
+.post-header {
+    justify-content: space-between;
+}
+
+.post-user-info {
+    display: flex;
+    align-items: center;
+}
+
+.delete-post-btn {
+    background: none;
+    border: none;
+    color: #ed4956;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.delete-post-btn:hover {
+    background-color: #ffeef0;
+    border-radius: 4px;
+}
+/* ===== SETTINGS MENU & DARK MODE (APPEND AT BOTTOM) ===== */
+.settings-option-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #efefef;
+    color: #262626;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.settings-option-btn:hover {
+    background-color: #e2e2e2;
+}
+
+/* Dark Mode Colors */
+body.dark-mode {
+    background-color: #000000;
+    color: #f5f5f5;
+}
+
+body.dark-mode .profile-container,
+body.dark-mode .post-card,
+body.dark-mode .modal-box {
+    background-color: #121212;
+    border-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .profile-top-bar,
+body.dark-mode .comments-section,
+body.dark-mode .comment-input-container,
+body.dark-mode .modal-header,
+body.dark-mode .profile-tabs {
+    border-color: #262626;
+}
+
+body.dark-mode .profile-username,
+body.dark-mode .stat-num,
+body.dark-mode .stat-label,
+body.dark-mode .profile-nickname,
+body.dark-mode .profile-bio,
+body.dark-mode .settings-btn,
+body.dark-mode .close-btn,
+body.dark-mode .highlight-title,
+body.dark-mode .modal-header h3,
+body.dark-mode .tab-btn.active {
+    color: #f5f5f5;
+}
+
+body.dark-mode .tab-btn.active {
+    border-top-color: #f5f5f5;
+}
+
+body.dark-mode .edit-profile-btn,
+body.dark-mode .settings-option-btn {
+    background-color: #262626;
+    color: #f5f5f5;
+}
+
+body.dark-mode .edit-profile-btn:hover,
+body.dark-mode .settings-option-btn:hover {
+    background-color: #363636;
+}
+
+body.dark-mode .comment-input-container input,
+body.dark-mode .modal-body input,
+body.dark-mode .modal-body textarea {
+    background-color: #262626;
+    color: #f5f5f5;
+    border-color: #363636;
+}
+
+body.dark-mode .highlight-circle {
+    background-color: #121212;
+    border-color: #363636;
+}
+
+body.dark-mode .new-highlight-btn span {
+    color: #f5f5f5;
+}
+/* ===== POST DETAIL POPUP MODAL (APPEND AT BOTTOM) ===== */
+.detail-modal-box {
+    background: #ffffff;
+    width: 90%;
+    max-width: 360px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.detail-modal-img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.detail-modal-body {
+    padding: 12px 15px;
+}
+
+body.dark-mode .detail-modal-box {
+    background-color: #121212;
+    border: 1px solid #262626;
+    color: #f5f5f5;
+}
+/* ===== BOTTOM NAVIGATION BAR (APPEND AT BOTTOM) ===== */
+body {
+    padding-bottom: 70px; /* नीचे के नेविगेशन बार के लिए जगह */
+}
+
+/* पुराने फ्लोटिंग बटन को छुपाएं क्योंकि अब नीचे बार में + बटन है */
+.create-post-fab {
+    display: none !important;
+}
+
+.bottom-nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background-color: #ffffff;
+    border-top: 1px solid #dbdbdb;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 950;
+}
+
+.nav-item-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px 20px;
+    color: #8e8e8e;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.nav-item-btn.active {
+    color: #262626;
+    transform: scale(1.1);
+}
+
+.nav-add-btn {
+    background-color: #0095f6;
+    color: #ffffff !important;
+    border-radius: 10px;
+    font-size: 20px;
+    padding: 5px 14px;
+    font-weight: bold;
+}
+
+/* Dark Mode Support for Bottom Nav */
+body.dark-mode .bottom-nav-bar {
+    background-color: #121212;
+    border-top-color: #262626;
+}
+
+body.dark-mode .nav-item-btn {
+    color: #8e8e8e;
+}
+
+body.dark-mode .nav-item-btn.active {
+    color: #ffffff;
+}

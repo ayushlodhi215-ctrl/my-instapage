@@ -46,20 +46,18 @@
         <!-- Edit Profile बटन -->
         <button class="edit-profile-btn" id="open-edit-modal">Edit profile</button>
 
-        <!-- ===== 2. STORY HIGHLIGHTS SECTION (Step 3) ===== -->
+        <!-- ===== 2. STORY HIGHLIGHTS SECTION ===== -->
         <div class="highlights-container" id="highlights-container">
-            <!-- नया हाइलाइट जोड़ने का बटन -->
             <div class="highlight-item" onclick="addNewHighlight()">
                 <div class="highlight-circle new-highlight-btn">
                     <span>+</span>
                 </div>
                 <p class="highlight-title">New</p>
             </div>
-            <!-- JavaScript से बाकी हाइलाइट्स यहाँ जुड़ेंगे -->
         </div>
         <input type="file" id="highlight-image-input" accept="image/*" onchange="saveNewHighlight(event)" hidden>
 
-        <!-- ===== 3. PROFILE TABS & GRIDS (Step 1) ===== -->
+        <!-- ===== 3. PROFILE TABS & GRIDS ===== -->
         <div class="profile-tabs">
             <button class="tab-btn active" onclick="switchTab('posts')" id="tab-posts">
                 <span>▦ POSTS</span>
@@ -70,56 +68,19 @@
         </div>
 
         <!-- Posts Grid Container -->
-        <div class="posts-grid" id="posts-grid-container">
-            <!-- JavaScript से यहाँ पोस्ट की फोटो आएंगी -->
-        </div>
+        <div class="posts-grid" id="posts-grid-container"></div>
 
         <!-- Saved Posts Grid Container -->
-        <div class="posts-grid" id="saved-grid-container" style="display: none;">
-            <!-- बुकमार्क की गई पोस्ट यहाँ दिखेंगी -->
-        </div>
+        <div class="posts-grid" id="saved-grid-container" style="display: none;"></div>
 
     </div>
 
     <!-- ===== 4. INSTAGRAM POST FEED / CARD ===== -->
     <div id="feed-container">
-        <div class="post-card" data-post-id="post-1">
-            
-            <!-- ऊपर का हिस्सा: प्रोफाइल फोटो और नाम -->
-            <div class="post-header">
-                <img src="https://picsum.photos" alt="Profile" class="profile-pic">
-                <span class="username">aniket_lodhi</span>
-            </div>
-
-            <!-- बीच का हिस्सा: मेन पोस्ट फोटो -->
-            <div class="image-container">
-                <img src="https://picsum.photos" alt="Post Image" class="post-image">
-                <span class="big-heart">❤️</span>
-            </div>
-
-            <!-- नीचे का हिस्सा: लाइक बटन, बुकमार्क और कैप्शन -->
-            <div class="post-footer">
-                <div class="post-actions">
-                    <button class="like-btn">🤍 Like</button>
-                    <button class="save-btn" onclick="toggleSavePost(1)">🔖 Save</button>
-                </div>
-                <p class="likes-count">120 likes</p>
-                <p class="caption"><strong>aniket_lodhi</strong> खूबसूरत नज़ारा! मेरी पहली वेबसाइट का</p>
-            </div>
-
-            <!-- कमेंट सेक्शन -->
-            <div class="comments-section">
-                <div id="comments-list" class="comments-list"></div>
-                <div class="comment-input-container">
-                    <input type="text" id="comment-input" placeholder="Add a comment..." />
-                    <button id="comment-btn">Post</button>
-                </div>
-            </div>
-
-        </div>
+        <!-- JavaScript से यहाँ पोस्ट कार्ड अपने आप लोड होंगे -->
     </div>
 
-    <!-- ===== 5. CREATE NEW POST BUTTON & MODAL (Step 2) ===== -->
+    <!-- ===== 5. CREATE NEW POST BUTTON & MODAL ===== -->
     <button class="create-post-fab" onclick="openCreateModal()">+ New Post</button>
 
     <div class="modal-overlay" id="create-post-modal" style="display: none;">
@@ -150,7 +111,7 @@
             <div class="modal-header">
                 <button id="close-edit-modal" class="close-btn">✖</button>
                 <span>Edit Profile</span>
-                <button id="save-profile-btn" class="save-btn">Done</button>
+                <button id="save-profile-btn" class="modal-done-btn">Done</button>
             </div>
             <div class="modal-body">
                 <div class="edit-dp-section">
@@ -171,7 +132,7 @@
         </div>
     </div>
 
-    <!-- ===== 7. FULL-SCREEN STORY VIEWER MODAL (Step 3) ===== -->
+    <!-- ===== 7. FULL-SCREEN STORY VIEWER MODAL ===== -->
     <div class="story-viewer-overlay" id="story-viewer" style="display: none;" onclick="closeStoryViewer()">
         <div class="story-viewer-box" onclick="event.stopPropagation()">
             <div class="story-progress-bar">
